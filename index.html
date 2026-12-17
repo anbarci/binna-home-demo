@@ -18,36 +18,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="preload" as="image" href="img/yatak-cift.webp">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="magaza.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"#binna","name":"Binna Home","url":"https://binnahome.com/","address":{"@type":"PostalAddress","addressLocality":"Denizli","addressCountry":"TR"},"sameAs":["https://www.trendyol.com/magaza/profil/binna-home-m-1267511"]},
 {"@type":"Product","name":"Binna Home Vionna pamuklu mevsimlik silikon yorgan","brand":{"@id":"#binna"},"image":"https://binnahome.com/img/vionna.webp","material":"Pamuklu dış kumaş, silikon dolgu","offers":[
-{"@type":"Offer","name":"155 x 215 cm tek kişilik","price":"1299.99","priceCurrency":"TRY","availability":"https://schema.org/InStock","url":"https://www.trendyol.com/binna-home/vionna-beyaz-pamuklu-mevsimlik-155-x-215-cm-tek-kisilik-yorgan-p-1143061551"},
-{"@type":"Offer","name":"195 x 215 cm çift kişilik","price":"1499.99","priceCurrency":"TRY","availability":"https://schema.org/InStock","url":"https://www.trendyol.com/binna-home/vionna-beyaz-pamuklu-mevsimlik-195-x-215-cm-cift-kisilik-yorgan-p-1143061566"}]},
+{"@type":"Offer","name":"155 x 215 cm tek kişilik","price":"1169.90","priceCurrency":"TRY","availability":"https://schema.org/InStock","url":"https://binnahome.com/urun.html?m=vionna&o=155"},
+{"@type":"Offer","name":"195 x 215 cm çift kişilik","price":"1349.90","priceCurrency":"TRY","availability":"https://schema.org/InStock","url":"https://binnahome.com/urun.html?m=vionna&o=195"}]},
 {"@type":"Product","name":"Binna Home Teressa tela kumaş silikon yorgan","brand":{"@id":"#binna"},"image":"https://binnahome.com/img/teressa.webp","material":"Tela dış kumaş, silikon dolgu","offers":[
-{"@type":"Offer","name":"155 x 215 cm tek kişilik","price":"999.99","priceCurrency":"TRY","availability":"https://schema.org/InStock","url":"https://www.trendyol.com/binna-home/teressa-tela-kumas-155-x-215-cm-tek-kisilik-yorgan-p-1143061562"},
-{"@type":"Offer","name":"195 x 215 cm çift kişilik","price":"1299.99","priceCurrency":"TRY","availability":"https://schema.org/InStock","url":"https://www.trendyol.com/binna-home/teressa-tela-kumas-195-x-215-cm-cift-kisilik-yorgan-p-1143061539"}]}
+{"@type":"Offer","name":"155 x 215 cm tek kişilik","price":"899.90","priceCurrency":"TRY","availability":"https://schema.org/InStock","url":"https://binnahome.com/urun.html?m=teressa&o=155"},
+{"@type":"Offer","name":"195 x 215 cm çift kişilik","price":"1169.90","priceCurrency":"TRY","availability":"https://schema.org/InStock","url":"https://binnahome.com/urun.html?m=teressa&o=195"}]}
 ]}
 </script>
 </head>
 <body>
 <a class="atla" href="#olcu">İçeriğe geç</a>
 
-<header class="ust">
-  <div class="kap ust-ic">
-    <a class="marka" href="#" aria-label="Binna Home ana sayfa">BİNNA<span>HOME</span></a>
-    <button class="menu-ac" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç">
-      <img src="ikon/list.svg" alt="" width="24" height="24">
-    </button>
-    <nav id="menu" class="menu" aria-label="Ana menü">
-      <a href="#olcu">Ölçü</a>
-      <a href="#yorganlar">Yorganlar</a>
-      <a href="#kumas">Kumaş</a>
-      <a href="#sorular">Sorular</a>
-      <a class="menu-magaza" href="https://www.trendyol.com/magaza/profil/binna-home-m-1267511" rel="noopener" target="_blank">Trendyol mağazası</a>
-    </nav>
-  </div>
-</header>
+<header class="ust" data-ust></header>
 
 <main>
   <h1 class="gizli">Binna Home silikon yorgan: tek ve çift kişilik, pamuklu ve tela, Denizli</h1>
@@ -97,10 +84,13 @@
         </div>
       </fieldset>
 
-      <a class="al" id="al" href="https://www.trendyol.com/binna-home/vionna-beyaz-pamuklu-mevsimlik-195-x-215-cm-cift-kisilik-yorgan-p-1143061566" target="_blank" rel="noopener">
-        <span class="al-fiyat" id="fiyat">1.499,99 TL</span>
-        <span class="al-yazi">Trendyol'da al <img src="ikon/arrow-up-right.svg" alt="" width="18" height="18"></span>
-      </a>
+      <div class="al-blok">
+        <button class="al" id="al" type="button">
+          <span class="al-fiyat" id="fiyat">1.349,90 TL</span>
+          <span class="al-yazi">Sepete ekle <img src="ikon/handbag.svg" alt="" width="20" height="20"></span>
+        </button>
+        <a class="ty-satir" id="tyLink" href="#" target="_blank" rel="noopener">Trendyol mağazamızda <b id="tyFiyat">1.499,99 TL</b> <img src="ikon/arrow-up-right.svg" alt="" width="14" height="14"></a>
+      </div>
     </form>
   </section>
 
@@ -110,22 +100,22 @@
       <article class="urun urun-vionna">
         <img src="img/vionna.webp" width="900" height="1116" alt="Vionna pamuklu yorgan çift kişilik yatakta" loading="lazy">
         <div class="urun-metin">
-          <h3>Vionna</h3>
+          <h3><a href="urun.html?m=vionna">Vionna</a></h3>
           <p>Pamuklu dış kumaş, silikon dolgu. Mevsimlik.</p>
           <ul class="fiyatlar">
-            <li><a href="https://www.trendyol.com/binna-home/vionna-beyaz-pamuklu-mevsimlik-155-x-215-cm-tek-kisilik-yorgan-p-1143061551" target="_blank" rel="noopener"><span>Tek 155 x 215</span><b>1.299,99 TL</b></a></li>
-            <li><a href="https://www.trendyol.com/binna-home/vionna-beyaz-pamuklu-mevsimlik-195-x-215-cm-cift-kisilik-yorgan-p-1143061566" target="_blank" rel="noopener"><span>Çift 195 x 215</span><b>1.499,99 TL</b></a></li>
+            <li><a href="urun.html?m=vionna&amp;o=155"><span>Tek 155 x 215</span><b>1.169,90 TL</b></a></li>
+            <li><a href="urun.html?m=vionna&amp;o=195"><span>Çift 195 x 215</span><b>1.349,90 TL</b></a></li>
           </ul>
         </div>
       </article>
       <article class="urun urun-teressa">
         <img src="img/teressa-tek.webp" width="900" height="1350" alt="Teressa tela yorgan tek kişilik yatakta" loading="lazy">
         <div class="urun-metin">
-          <h3>Teressa</h3>
+          <h3><a href="urun.html?m=teressa">Teressa</a></h3>
           <p>Tela dış kumaş, silikon dolgu.</p>
           <ul class="fiyatlar">
-            <li><a href="https://www.trendyol.com/binna-home/teressa-tela-kumas-155-x-215-cm-tek-kisilik-yorgan-p-1143061562" target="_blank" rel="noopener"><span>Tek 155 x 215</span><b>999,99 TL</b></a></li>
-            <li><a href="https://www.trendyol.com/binna-home/teressa-tela-kumas-195-x-215-cm-cift-kisilik-yorgan-p-1143061539" target="_blank" rel="noopener"><span>Çift 195 x 215</span><b>1.299,99 TL</b></a></li>
+            <li><a href="urun.html?m=teressa&amp;o=155"><span>Tek 155 x 215</span><b>899,90 TL</b></a></li>
+            <li><a href="urun.html?m=teressa&amp;o=195"><span>Çift 195 x 215</span><b>1.169,90 TL</b></a></li>
           </ul>
         </div>
       </article>
@@ -158,9 +148,9 @@
       <div class="paket-metin">
         <h2 id="paket-b">Kapına gelişi</h2>
         <ul class="bilgi">
-          <li><img src="ikon/package.svg" alt="" width="28" height="28"><span><b>2 günde kargoda</b>Trendyol hızlı teslimat</span></li>
+          <li><img src="ikon/package.svg" alt="" width="28" height="28"><span><b>2 iş gününde kargoda</b>ödeme onayından sonra</span></li>
           <li><img src="ikon/truck.svg" alt="" width="28" height="28"><span><b>Kargo bedava</b>350 TL ve üzeri siparişte</span></li>
-          <li><img src="ikon/storefront.svg" alt="" width="28" height="28"><span><b>Denizli</b>kurumsal faturaya uygun</span></li>
+          <li><img src="ikon/storefront.svg" alt="" width="28" height="28"><span><b>İade kargosu bizden</b>14 gün içinde, gerekçe sormadan</span></li>
         </ul>
       </div>
     </div>
@@ -172,25 +162,21 @@
       <details><summary>160 cm yatağa hangi yorgan olur?</summary><p>195 x 215 çift kişilik. Her yandan 17,5 cm sarkar. 155 x 215 bu yatağı ancak örter, kenarlardan sarkmaz.</p></details>
       <details><summary>Tek kişilik yorgan kaç cm?</summary><p>155 x 215 cm. 90 ve 100 cm yataklarda iki yandan rahatça sarkar, 120 cm yatakta 17,5 cm sarkar.</p></details>
       <details><summary>Vionna ile Teressa arasındaki fark ne?</summary><p>İkisi de silikon dolgulu ve baklava dikişli. Vionna'nın dış kumaşı pamuklu, Teressa'nınki tela.</p></details>
-      <details><summary>Nereden satın alırım?</summary><p>Şimdilik Trendyol'daki Binna Home mağazasından. Sayfadaki her fiyat ilgili ürüne gider.</p></details>
-      <details><summary>Kargo ücreti var mı?</summary><p>350 TL ve üzeri siparişte kargo bedava. Siparişler 2 gün içinde kargoya verilir.</p></details>
+      <details><summary>Nereden satın alırım?</summary><p>Bu siteden kartla ya da havaleyle. İsterseniz Trendyol mağazamızdan da alabilirsiniz; iki fiyat da ürün sayfasında yan yana durur.</p></details>
+      <details><summary>Beğenmezsem iade edebilir miyim?</summary><p>Teslimden sonra 14 gün içinde gerekçe göstermeden iade edebilirsiniz. İade kargosunu biz öderiz, para 14 gün içinde kartınıza ya da hesabınıza döner. <a href="iade.html">İade nasıl yapılır</a></p></details>
+      <details><summary>Kargo ücreti var mı?</summary><p>350 TL ve üzeri siparişte kargo bedava. Siparişler ödeme onayından sonra 2 iş günü içinde kargoya verilir.</p></details>
     </div>
   </section>
 </main>
 
-<footer class="alt">
-  <div class="kap alt-ic">
-    <p class="alt-marka" aria-hidden="true">BİNNA HOME</p>
-    <p>Denizli</p>
-    <a href="https://www.trendyol.com/magaza/profil/binna-home-m-1267511" target="_blank" rel="noopener">Trendyol mağazası</a>
-  </div>
-</footer>
+<footer class="alt" data-alt></footer>
 
 <div class="cubuk" id="cubuk">
   <span id="cubukAd">Vionna 195 x 215</span>
-  <a id="cubukAl" href="https://www.trendyol.com/binna-home/vionna-beyaz-pamuklu-mevsimlik-195-x-215-cm-cift-kisilik-yorgan-p-1143061566" target="_blank" rel="noopener"><b id="cubukFiyat">1.499,99 TL</b> Trendyol'da al</a>
+  <button id="cubukAl" type="button"><b id="cubukFiyat">1.349,90 TL</b> Sepete ekle</button>
 </div>
 
+<script src="magaza.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

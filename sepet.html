@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sepet | Binna Home</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F4F6">
+<link rel="icon" href="ikon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="magaza.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust" data-ust></header>
+<main id="icerik">
+<div class="kap sayfa">
+  <h1 class="sayfa-bas">Sepet</h1>
+  <div class="sepet-duzen" id="sepetDuzen">
+    <ul class="sepet-liste" id="liste"></ul>
+    <aside class="ozet" aria-labelledby="ozetB">
+      <h2 id="ozetB">Sipariş özeti</h2>
+      <table class="ozet-tablo" id="ozetTablo"></table>
+      <a class="dug" href="odeme.html">Siparişi tamamla</a>
+    </aside>
+  </div>
+  <div class="bos" id="bos" hidden>
+    <p>Sepetin boş.</p>
+    <div class="dugler"><a class="dug" href="urun.html?m=vionna">Vionna pamuklu</a><a class="dug dug-cizgi" href="urun.html?m=teressa">Teressa tela</a></div>
+  </div>
+</div>
+</main>
+<footer class="alt" data-alt></footer>
+<script src="magaza.js" defer></script>
+<script type="module">
+function ciz() {
+  const s = sepet.al();
+  $('#sepetDuzen').hidden = !s.length; $('#bos').hidden = !!s.length;
+  $('#liste').innerHTML = s.map(x => {
+    const u = URUNLER[x.id], M = MODEL[u.model];
+    return `<li data-id="${x.id}">
+      <img src="${M.img}" alt="" width="88" height="110">
+      <a class="ad" href="urun.html?m=${u.model}&o=${u.olcu}">${urunAd(x.id)}</a>
+      <div class="adet"><button type="button" data-d="-1" aria-label="Bir azalt"><img src="ikon/${x.adet > 1 ? 'minus' : 'trash'}.svg" alt="" width="18" height="18"></button><output>${x.adet}</output><button type="button" data-d="1" aria-label="Bir artır"><img src="ikon/plus.svg" alt="" width="18" height="18"></button></div>
+      <span class="tutar">${tl(u.fiyat * x.adet)}</span>
+      <span class="alt-s">${M.kumas}, silikon dolgu · ${tl(u.fiyat)} / adet <button type="button" class="sil" data-sil>Kaldır</button></span>
+    </li>`;
+  }).join('');
+  const t = sepet.toplam(s);
+  $('#ozetTablo').innerHTML = `<tr><td>Ürünler (${kac(s)})</td><td>${tl(t.ara)}</td></tr>
+    <tr><td>Kargo</td><td>${t.kargo ? tl(t.kargo) : 'Ücretsiz'}</td></tr>
+    <tr class="genel"><td>Toplam</td><td>${tl(t.genel)}</td></tr>
+    <tr class="kdv"><td colspan="2">KDV dahil</td></tr>`;
+}
+$('#liste').addEventListener('click', e => {
+  const li = e.target.closest('li'); if (!li) return;
+  const x = sepet.al().find(y => y.id === li.dataset.id);
+  if (e.target.closest('[data-sil]')) sepet.degis(x.id, 0);
+  const d = e.target.closest('[data-d]');
+  if (d) sepet.degis(x.id, Math.min(9, x.adet + +d.dataset.d));
+  ciz();
+});
+ciz();
+</script>
+</body>
+</html>

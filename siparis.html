@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sipariş alındı | Binna Home</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F4F6">
+<link rel="icon" href="ikon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="magaza.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust" data-ust></header>
+<main id="icerik">
+<div class="kap sayfa">
+  <section class="tamam" id="tamam">
+    <h1 class="sayfa-bas">Siparişin alındı</h1>
+    <p class="tamam-no" id="no"></p>
+    <table class="belge-tablo" id="tablo"></table>
+    <p id="eposta"></p>
+    <p class="tamam-uyari" id="odemeNot"></p>
+    <a class="dug dug-cizgi" href="index.html">Ana sayfaya dön</a>
+  </section>
+</div>
+</main>
+<footer class="alt" data-alt></footer>
+<script src="magaza.js" defer></script>
+<script type="module">
+const v = JSON.parse(sessionStorage.getItem('binna-son') || 'null');
+if (!v) location.replace('index.html');
+else {
+  $('#no').textContent = v.no;
+  $('#tablo').innerHTML = `<tbody>${v.sepet.map(x => `<tr><td>${urunAd(x.id)}</td><td>${x.adet}</td><td>${tl(URUNLER[x.id].fiyat * x.adet)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2"><b>Toplam</b></td><td><b>${tl(v.toplam)}</b></td></tr></tfoot>`;
+  $('#eposta').textContent = `Sipariş özeti, ön bilgilendirme formu ve mesafeli satış sözleşmesi ${v.alici.eposta} adresine gönderilir. Kargoya verilince takip numarası da aynı adrese gelir.`;
+  $('#odemeNot').textContent = v.odeme === 'kart'
+    ? 'Ön tasarım: gerçek sitede bu adımda iyzico güvenli ödeme sayfası açılır. Burada ödeme alınmadı ve bilgilerin hiçbir yere gönderilmedi.'
+    : 'Ön tasarım: gerçek sitede IBAN ve açıklama kodu burada ve e-postada görünür. Burada sipariş oluşmadı ve bilgilerin hiçbir yere gönderilmedi.';
+}
+</script>
+</body>
+</html>

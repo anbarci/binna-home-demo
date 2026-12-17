@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yorgan | Binna Home</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F4F6">
+<link rel="icon" href="ikon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="magaza.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust" data-ust></header>
+<main id="icerik">
+<div class="kap sayfa">
+  <div class="urun-sayfa">
+    <div class="galeri">
+      <figure class="galeri-ana"><img id="anaResim" src="img/vionna.webp" width="900" height="1116" alt=""></figure>
+      <ul class="galeri-kucuk" id="kucukler"></ul>
+    </div>
+
+    <form class="urun-bilgi" id="urunForm" onsubmit="return false">
+      <h1><span id="urunAd">Vionna</span><small id="urunAlt">Pamuklu dış kumaş, silikon dolgu</small></h1>
+
+      <fieldset class="grup">
+        <legend>Ölçü</legend>
+        <div class="ray">
+          <label><input type="radio" name="olcu" value="155"><span>Tek 155 x 215</span></label>
+          <label><input type="radio" name="olcu" value="195" checked><span>Çift 195 x 215</span></label>
+        </div>
+      </fieldset>
+
+      <div class="mini" id="mini">
+        <svg viewBox="0 0 200 122" aria-hidden="true"><rect class="y" id="miniYatak" x="60" y="1" width="80" height="100"/><rect class="q" id="miniYorgan" x="51.25" y="11.5" width="97.5" height="107.5"/></svg>
+        <div>
+          <p id="miniMetin" aria-live="polite"><b>17,5 cm</b> her yandan sarkar</p>
+          <div class="mini-sec" role="group" aria-label="Yatağının genişliği, cm" id="miniSec"></div>
+        </div>
+      </div>
+
+      <div class="secenek">
+        <div class="secenek-site">
+          <p class="fiyat" id="fiyat">1.349,90 TL<small>KDV dahil, kargo bedava</small></p>
+          <div class="secenek-al">
+            <div class="adet"><button type="button" data-adet="-1" aria-label="Bir azalt"><img src="ikon/minus.svg" alt="" width="18" height="18"></button><output id="adet">1</output><button type="button" data-adet="1" aria-label="Bir artır"><img src="ikon/plus.svg" alt="" width="18" height="18"></button></div>
+            <button class="dug" id="ekle" type="button">Sepete ekle <img src="ikon/handbag.svg" alt="" width="20" height="20"></button>
+          </div>
+        </div>
+        <a class="secenek-ty" id="tyLink" href="#" target="_blank" rel="noopener">
+          <span>Trendyol mağazamızdan</span><b id="tyFiyat">1.499,99 TL <img src="ikon/arrow-up-right.svg" alt="" width="16" height="16"></b>
+          <small id="tyNot"></small>
+        </a>
+      </div>
+
+      <dl class="ozellik" id="ozellik"></dl>
+
+      <ul class="kisa-bilgi">
+        <li><img src="ikon/package.svg" alt="" width="24" height="24">Ödeme onayından sonra 2 iş gününde kargoda</li>
+        <li><img src="ikon/truck.svg" alt="" width="24" height="24">350 TL üzeri kargo bedava</li>
+        <li><img src="ikon/arrow-right.svg" alt="" width="24" height="24"><span>14 gün içinde iade, kargosu bizden. <a href="iade.html">İade koşulları</a></span></li>
+      </ul>
+    </form>
+  </div>
+</div>
+</main>
+<footer class="alt" data-alt></footer>
+<script src="magaza.js" defer></script>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const m = MODEL[q.get('m')] ? q.get('m') : 'vionna', M = MODEL[m];
+const form = $('#urunForm');
+if (q.get('o') === '155') form.olcu.value = '155';
+let adet = 1, yatak = +form.olcu.value === 155 ? 100 : 160;
+
+document.title = `${M.ad} ${M.kumas.toLocaleLowerCase('tr')} silikon yorgan | Binna Home`;
+$('#urunAd').textContent = M.ad;
+$('#urunAlt').textContent = `${M.kumas} dış kumaş, silikon dolgu, baklava dikiş`;
+$('#kucukler').innerHTML = M.galeri.map((g, i) => `<li><button type="button" aria-current="${!i}" aria-label="Görsel ${i + 1}"><img src="${g}" alt="" width="90" height="112"></button></li>`).join('');
+$('#kucukler').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('#kucukler').querySelectorAll('button').forEach(x => x.setAttribute('aria-current', x === b));
+  $('#anaResim').src = $('img', b).src;
+});
+$('#anaResim').src = M.galeri[0];
+$('#anaResim').alt = `${M.ad} yorgan yatakta`;
+$('#miniSec').innerHTML = [90, 100, 120, 140, 160, 180].map(g => `<button type="button" data-g="${g}">${g}</button>`).join('');
+
+function guncelle() {
+  const olcu = +form.olcu.value, id = `${m}-${olcu}`, u = URUNLER[id], s = (olcu - yatak) / 2;
+  $('#fiyat').firstChild.textContent = tl(u.fiyat * adet);
+  $('#adet').textContent = adet;
+  $('#tyFiyat').firstChild.textContent = tl(u.ty) + ' ';
+  $('#tyLink').href = tyUrl(id);
+  $('#tyNot').textContent = `Fiyat ${TY_GUNCEL}'te alındı · Trendyol'da sepette ek indirim olabilir`;
+  $('#miniYatak').setAttribute('width', yatak / 2); $('#miniYatak').setAttribute('x', 100 - yatak / 4);
+  $('#miniYorgan').setAttribute('width', olcu / 2); $('#miniYorgan').setAttribute('x', 100 - olcu / 4);
+  $('#miniSec').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.g === yatak));
+  const cm = Math.abs(s).toLocaleString('tr-TR');
+  $('#mini').classList.toggle('uyar', s < 10);
+  $('#miniMetin').innerHTML = s >= 10 ? `<b>${cm} cm</b> her yandan sarkar` : s >= 0 ? `<b>${cm} cm</b> yalnız üstü örter` : `<b>${cm} cm</b> kısa kalır, çift kişilik seç`;
+  $('#ozellik').innerHTML = [['Ölçü', `${olcu} x 215 cm, ${olcu === 155 ? 'tek' : 'çift'} kişilik`], ['Dış kumaş', M.kumas], ['Dolgu', 'Silikon elyaf'], ['Dikiş', 'Baklava'], ['Paket', 'Fermuarlı şeffaf saklama çantası'], ...(m === 'vionna' ? [['Kullanım', 'Mevsimlik']] : [])].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+}
+form.addEventListener('change', () => { yatak = +form.olcu.value === 155 ? Math.min(yatak, 120) : Math.max(yatak, 140); guncelle(); });
+$('#miniSec').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { yatak = +b.dataset.g; guncelle(); } });
+form.addEventListener('click', e => { const b = e.target.closest('[data-adet]'); if (b) { adet = Math.min(9, Math.max(1, adet + +b.dataset.adet)); guncelle(); } });
+$('#ekle').addEventListener('click', () => { const id = `${m}-${form.olcu.value}`; sepet.ekle(id, adet); eklendi(id); });
+guncelle();
+</script>
+</body>
+</html>

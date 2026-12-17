@@ -1,8 +1,3 @@
-const URUN = {
-  vionna: { ad: 'Vionna', 155: ['1.299,99 TL', 'vionna-beyaz-pamuklu-mevsimlik-155-x-215-cm-tek-kisilik-yorgan-p-1143061551'], 195: ['1.499,99 TL', 'vionna-beyaz-pamuklu-mevsimlik-195-x-215-cm-cift-kisilik-yorgan-p-1143061566'] },
-  teressa: { ad: 'Teressa', 155: ['999,99 TL', 'teressa-tela-kumas-155-x-215-cm-tek-kisilik-yorgan-p-1143061562'], 195: ['1.299,99 TL', 'teressa-tela-kumas-195-x-215-cm-cift-kisilik-yorgan-p-1143061539'] }
-};
-const $ = s => document.querySelector(s);
 const form = $('#secim');
 const sahne = $('#sahne');
 const yorgan = $('#yorgan');
@@ -33,11 +28,11 @@ function guncelle() {
   else { $('#sarkmaSayi').textContent = cm(-s) + ' cm kısa'; $('#sarkmaMetin').textContent = 'her yandan yatağı örtmez, 195 x 215 seç'; }
   $('#sahneMetin').textContent = `${yatak} cm yatakta ${olcu} x 215 yorgan`;
 
-  const [fiyat, yol] = URUN[model][olcu];
-  const url = 'https://www.trendyol.com/binna-home/' + yol;
-  $('#fiyat').textContent = $('#cubukFiyat').textContent = fiyat;
-  $('#al').href = $('#cubukAl').href = url;
-  $('#cubukAd').textContent = `${URUN[model].ad} ${olcu} x 215`;
+  const id = `${model}-${olcu}`, u = URUNLER[id];
+  $('#fiyat').textContent = $('#cubukFiyat').textContent = tl(u.fiyat);
+  $('#tyFiyat').textContent = tl(u.ty);
+  $('#tyLink').href = tyUrl(id);
+  $('#cubukAd').textContent = `${MODEL[model].ad} ${olcu} x 215`;
 }
 
 let elle = false;
@@ -53,14 +48,9 @@ document.querySelectorAll('.kim-liste button').forEach(b => b.addEventListener('
   $('#olcu').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }));
 
-const menuBtn = $('.menu-ac'), menu = $('#menu');
-menuBtn.addEventListener('click', () => {
-  const acik = menu.classList.toggle('acik');
-  menuBtn.setAttribute('aria-expanded', acik);
-  menuBtn.setAttribute('aria-label', acik ? 'Menüyü kapat' : 'Menüyü aç');
-  menuBtn.querySelector('img').src = acik ? 'ikon/x.svg' : 'ikon/list.svg';
-});
-menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('acik'); menuBtn.setAttribute('aria-expanded', false); menuBtn.querySelector('img').src = 'ikon/list.svg'; } });
+const sepeteAt = () => { const id = `${form.model.value}-${form.olcu.value}`; sepet.ekle(id); eklendi(id); };
+$('#al').addEventListener('click', sepeteAt);
+$('#cubukAl').addEventListener('click', sepeteAt);
 
 if ('IntersectionObserver' in window) {
   const cubuk = $('#cubuk');

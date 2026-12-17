@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cayma, iade ve teslimat | Binna Home</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F4F6">
+<link rel="icon" href="ikon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="magaza.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust" data-ust></header>
+<main id="icerik">
+<div class="kap sayfa yasal">
+<nav class="yasal-menu" aria-label="Yasal sayfalar"><a href="iletisim.html">İletişim</a><a href="islem-rehberi.html">İşlem Rehberi</a><a href="iade.html" aria-current="page">Cayma, iade ve teslimat</a><a href="mesafeli-satis.html">Mesafeli satış sözleşmesi</a><a href="on-bilgilendirme.html">Ön bilgilendirme formu</a><a href="kvkk.html">KVKK aydınlatma metni</a><a href="cerez.html">Çerez politikası</a></nav>
+<article class="belge">
+<h1 class="sayfa-bas">Cayma, iade ve teslimat</h1>
+<ol class="adimlar">
+  <li><span><b>14 gün içinde bildir</b>Ürünü teslim aldığın günden itibaren 14 gün içinde gerekçe göstermeden cayabilirsin. Ürün sana ulaşmadan da cayabilirsin.</span></li>
+  <li><span><b>İade kodunu al</b>Aşağıdaki formu gönder ya da e-posta at. İade kodu e-postana gelir.</span></li>
+  <li><span><b>Kargoya ver</b>Bildirimden sonraki 14 gün içinde ürünü <mark class="doldur">[Anlaşmalı kargo firması]</mark> şubesine iade koduyla teslim et. <b>İade kargo ücreti bizden.</b> Yakınında şube yoksa ürünü adresinden aldırırız.</span></li>
+  <li><span><b>Paran döner</b>Ürün kargoya verildikten sonra en geç 14 gün içinde, gönderim ücreti dahil ödediğin tutarın tamamı kartına ya da hesabına tek seferde iade edilir.</span></li>
+</ol>
+
+<h3 id="form">Cayma bildirimi</h3>
+<form class="cayma-form" id="cayma" novalidate>
+  <div class="alan"><label for="cNo">Sipariş no</label><input id="cNo" required placeholder="BH..."></div>
+  <div class="alan"><label for="cTarih">Teslim aldığın tarih</label><input id="cTarih" type="date" required></div>
+  <div class="alan"><label for="cAd">Ad soyad</label><input id="cAd" autocomplete="name" required></div>
+  <div class="alan"><label for="cEposta">E-posta</label><input id="cEposta" type="email" autocomplete="email" required></div>
+  <div class="alan tam"><label for="cUrun">Cayılan ürün</label><input id="cUrun" required></div>
+  <button class="dug" type="submit">Cayma bildirimini gönder</button>
+  <p class="cayma-sonuc" id="caymaSonuc" role="status" hidden></p>
+</form>
+
+<h3>Ürünün durumu</h3>
+<p>Yorganı açıp inceleyebilir, yatağında deneyebilirsin. Kullanım talimatına uygun denemeden doğan değişikliklerden sorumlu değilsin. Yıkanmış, lekelenmiş ya da yıpranmış üründe, bu yüzden düşen değer iade tutarından düşülebilir.</p>
+<h3>Kusurlu ya da hasarlı ürün</h3>
+<p>Ürün kusurlu ya da kargoda hasar görmüş geldiyse, onarım, değişim, indirim ya da para iadesinden birini seçebilirsin. Masrafların tamamı bize aittir. Kargoda hasar varsa paketi görevli önünde açtırıp tutanak tutturman işini kolaylaştırır.</p>
+<h3>Teslimat</h3>
+<p>Siparişler ödeme onayından sonra en geç 2 iş günü içinde kargoya verilir, takip numarası e-postayla gelir. Teslim süresi hiçbir durumda 30 günü geçmez. Ürünü gönderemezsek 3 gün içinde haber verir, ödediğin tutarın tamamını 14 gün içinde iade ederiz. Gönderim yalnız Türkiye içinedir. 350 TL ve üzeri siparişte kargo ücretsizdir.</p>
+<h3>Örnek cayma formu</h3>
+<p>Formu kullanmak zorunda değilsin; caydığını açıkça yazan bir e-posta da yeterli.</p>
+<p><i>Kime: <mark class="doldur">[Satıcının ticaret unvanı]</mark>, <mark class="doldur">[Merkez adresi]</mark>, <mark class="doldur">[E-posta]</mark><br>
+Bu formla aşağıdaki malların satışına ilişkin sözleşmeden cayma hakkımı kullandığımı bildiririm.<br>
+Sipariş tarihi / teslim tarihi: …<br>Ürün: …<br>Ad soyad: …<br>Adres: …<br>İmza (yalnız kâğıtla gönderiliyorsa): …<br>Tarih: …</i></p>
+</article>
+</div>
+</main>
+<footer class="alt" data-alt></footer>
+<script src="magaza.js" defer></script>
+<script type="module">
+$('#cayma').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, bos = [...f.querySelectorAll('[required]')].find(i => !i.checkValidity());
+  const s = $('#caymaSonuc'); s.hidden = false;
+  if (bos) { s.textContent = `${f.querySelector(`label[for="${bos.id}"]`).textContent} alanını doldur.`; bos.focus(); return; }
+  s.textContent = `Bildirimin alındı. Alındı bilgisi ve iade kodu ${f.cEposta.value} adresine gönderilir. (Ön tasarım: burada bir şey gönderilmedi.)`;
+  f.reset();
+});
+</script>
+</body>
+</html>
